@@ -124,9 +124,9 @@ fun SupervisorAuthModal(
                 }
 
                 // ── Error ─────────────────────────────────────────────────
-                if (state.errorMessage != null) {
+                state.errorMessage?.let { msg ->
                     Text(
-                        text = state.errorMessage,
+                        text = msg,
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier

@@ -43,7 +43,13 @@ fun NfcCardReaderOverlay(
         onDismiss = onDismiss,
         modifier = modifier
     ) {
-        Spacer(modifier = Modifier.height(24.dp))
+        Text(
+            text = "(Demo)",
+            color = Color(0xFFF59E0B),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(modifier = Modifier.height(16.dp))
 
             // Animated NFC Contactless Target
             Box(

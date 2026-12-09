@@ -28,7 +28,7 @@ fun CatalogSearchBarAndCategoryTabs(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = onSearchQueryChange,
-            placeholder = { Text("Search catalog items, cocktails, food...") },
+            placeholder = { Text("Tìm món, đồ uống...", maxLines = 1) },
             leadingIcon = {
                 Icon(imageVector = Icons.Default.Search, contentDescription = "Search")
             },
@@ -40,9 +40,16 @@ fun CatalogSearchBarAndCategoryTabs(
                 }
             },
             singleLine = true,
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                unfocusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF0A2342),
+                unfocusedBorderColor = androidx.compose.ui.graphics.Color(0xFFE2DDD3)
+            ),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
         )
 
         val sortedCategories = remember(categories) {
@@ -59,18 +66,37 @@ fun CatalogSearchBarAndCategoryTabs(
             verticalAlignment = Alignment.CenterVertically
         ) {
             val isAllSelected = selectedCategoryId == null || selectedCategoryId.equals("ALL", ignoreCase = true)
+            val navyColor = androidx.compose.ui.graphics.Color(0xFF0A2342)
             FilterChip(
                 selected = isAllSelected,
                 onClick = { onCategorySelected(null) },
-                label = { Text("All Items") }
+                label = { Text("🏷️ Tất cả") },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = navyColor,
+                    selectedLabelColor = androidx.compose.ui.graphics.Color.White
+                )
             )
 
             sortedCategories.forEach { category ->
                 val isSelected = category.id.equals(selectedCategoryId, ignoreCase = true)
+                val catLower = category.name.lowercase()
+                val catIcon = when {
+                    "cocktail" in catLower -> "🍸"
+                    "burger" in catLower || "grill" in catLower -> "🍔"
+                    "massage" in catLower || "spa" in catLower -> "💆"
+                    "fragrance" in catLower || "cosmetic" in catLower -> "🛍️"
+                    "beer" in catLower || "cider" in catLower -> "🍺"
+                    "dessert" in catLower || "ice cream" in catLower -> "🍰"
+                    else -> "📁"
+                }
                 FilterChip(
                     selected = isSelected,
                     onClick = { onCategorySelected(category.id) },
-                    label = { Text(category.name) }
+                    label = { Text("$catIcon ${category.name}") },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = navyColor,
+                        selectedLabelColor = androidx.compose.ui.graphics.Color.White
+                    )
                 )
             }
         }

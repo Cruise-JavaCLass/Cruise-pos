@@ -1,21 +1,31 @@
-package com.example.cruise_pos.ui.catalog
+﻿package com.example.cruise_pos.ui.catalog
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cruise.pos.shared.domain.model.MenuItem
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.URL
 
 @Composable
 fun MenuItemCard(
@@ -29,8 +39,8 @@ fun MenuItemCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(175.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .height(215.dp)
+            .clip(RoundedCornerShape(14.dp))
             .testTag("menu_item_card_${item.id}")
             .clickable(enabled = !isOos) { onClick(item) },
         shape = RoundedCornerShape(12.dp),
@@ -50,8 +60,54 @@ fun MenuItemCard(
                     .padding(12.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // Top section: Item name & optional low stock badge
+                // Top section: Visual icon + Item name & optional low stock badge
                 Column {
+                    val lowerName = item.name.lowercase()
+                    val itemEmoji = when {
+                        "burger" in lowerName || "steak" in lowerName -> "🍔"
+                        "mojito" in lowerName || "lagoon" in lowerName || "cocktail" in lowerName -> "🍹"
+                        "ipa" in lowerName || "beer" in lowerName || "draft" in lowerName -> "🍺"
+                        "cake" in lowerName || "chocolate" in lowerName -> "🍰"
+                        "massage" in lowerName || "spa" in lowerName -> "💆"
+                        "parfum" in lowerName || "perfume" in lowerName || "chanel" in lowerName -> "🛍️"
+                        "coffee" in lowerName || "espresso" in lowerName -> "☕"
+                        else -> "🍽️"
+                    }
+                    val loadedBitmap by produceState<ImageBitmap?>(initialValue = null, key1 = item.imageUrl) {
+                        val url = item.imageUrl
+                        if (!url.isNullOrBlank()) {
+                            value = withContext(Dispatchers.IO) {
+                                try {
+                                    val resolvedUrl = if (url.startsWith("/")) "http://localhost:3000$url" else url
+                                    URL(resolvedUrl).openStream().use { stream ->
+                                        BitmapFactory.decodeStream(stream)?.asImageBitmap()
+                                    }
+                                } catch (_: Exception) {
+                                    null
+                                }
+                            }
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(96.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFF0A2342).copy(alpha = 0.06f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (loadedBitmap != null) {
+                            Image(
+                                bitmap = loadedBitmap!!,
+                                contentDescription = item.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            Text(text = itemEmoji, fontSize = 32.sp)
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,

@@ -116,6 +116,12 @@ fun GuestIdentityCardPopup(
                         fontSize = 11.sp,
                         fontFamily = FontFamily.Monospace
                     )
+                    Text(
+                        text = "RFID: (Demo)",
+                        color = Color(0xFFF59E0B),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
 

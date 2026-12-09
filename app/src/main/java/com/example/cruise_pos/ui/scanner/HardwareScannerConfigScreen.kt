@@ -103,7 +103,7 @@ fun HardwareScannerConfigScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Hardware Scanner Configuration") },
+                title = { Text("Cấu hình máy quét mã vạch") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack, modifier = Modifier.testTag("btn_back")) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
@@ -122,7 +122,7 @@ fun HardwareScannerConfigScreen(
         ) {
             // Scanner Device Type
             OptionSelectorCard(
-                title = "Hardware OEM Profile",
+                title = "Thiết bị quét (OEM)",
                 options = ScannerDeviceType.entries,
                 selectedOption = selectedDeviceType,
                 onOptionSelected = { selectedDeviceType = it },
@@ -132,7 +132,7 @@ fun HardwareScannerConfigScreen(
 
             // Trigger Mode Selection
             OptionSelectorCard(
-                title = "Scan Trigger Mode",
+                title = "Chế độ bấm quét",
                 options = ScanTriggerMode.entries,
                 selectedOption = selectedTriggerMode,
                 onOptionSelected = { selectedTriggerMode = it },
@@ -157,7 +157,7 @@ fun HardwareScannerConfigScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Audio Beep Feedback")
+                        Text("Âm thanh bíp khi quét")
                         Switch(
                             checked = isAudioBeepEnabled,
                             onCheckedChange = { isAudioBeepEnabled = it },
@@ -172,7 +172,7 @@ fun HardwareScannerConfigScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Haptic Vibration Feedback")
+                        Text("Rung phản hồi khi quét")
                         Switch(
                             checked = isHapticVibrationEnabled,
                             onCheckedChange = { isHapticVibrationEnabled = it },
@@ -230,7 +230,7 @@ fun HardwareScannerConfigScreen(
                         .weight(1f)
                         .testTag("btn_calibrate")
                 ) {
-                    Text("Calibrate Optics")
+                    Text("Hiệu chỉnh ống kính")
                 }
 
                 Button(
@@ -249,7 +249,7 @@ fun HardwareScannerConfigScreen(
                         .weight(1f)
                         .testTag("btn_save_config")
                 ) {
-                    Text("Apply & Save")
+                    Text("Lưu cấu hình")
                 }
             }
 
@@ -264,7 +264,7 @@ fun HardwareScannerConfigScreen(
                         contentDescription = "Success",
                         tint = MaterialTheme.colorScheme.primary
                     )
-                    Text("Hardware optics calibrated successfully.")
+                    Text("Đã hiệu chỉnh ống kính thành công.")
                 }
             }
         }

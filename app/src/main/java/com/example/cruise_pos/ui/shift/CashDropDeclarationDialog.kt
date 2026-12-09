@@ -69,7 +69,7 @@ fun CashDropDeclarationDialog(
         title = {
             Column {
                 Text(
-                    text = "Mid-Shift Safe Cash Drop",
+                    text = "Nộp tiền vào két giữa ca",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -96,7 +96,7 @@ fun CashDropDeclarationDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column {
-                            Text("Current Drawer Balance:", style = MaterialTheme.typography.bodySmall)
+                            Text("Tiền trong ngăn kéo:", style = MaterialTheme.typography.bodySmall)
                             Text("Safe Drop Deductions:", style = MaterialTheme.typography.labelSmall)
                         }
                         Column(horizontalAlignment = Alignment.End) {
@@ -120,9 +120,9 @@ fun CashDropDeclarationDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Currency Breakdown", style = MaterialTheme.typography.titleSmall)
+                    Text("Đếm theo mệnh giá", style = MaterialTheme.typography.titleSmall)
                     TextButton(onClick = { useLumpSum = !useLumpSum }) {
-                        Text(if (useLumpSum) "Use Bill Breakdown" else "Enter Lump Sum")
+                        Text(if (useLumpSum) "Đếm từng tờ" else "Nhập tổng tiền")
                     }
                 }
 
@@ -172,7 +172,7 @@ fun CashDropDeclarationDialog(
 
                 // Dual Signature Block
                 Text(
-                    text = "Dual Signature Authorization",
+                    text = "Xác nhận 2 người (Quản lý / Làm chứng)",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 8.dp)
@@ -182,13 +182,13 @@ fun CashDropDeclarationDialog(
                     OutlinedTextField(
                         value = witnessId,
                         onValueChange = { witnessId = it },
-                        label = { Text("Witness/Mgr ID") },
+                        label = { Text("Mã NV Quản lý") },
                         modifier = Modifier.weight(1f)
                     )
                     OutlinedTextField(
                         value = witnessPin,
                         onValueChange = { witnessPin = it },
-                        label = { Text("Witness PIN") },
+                        label = { Text("Mã PIN") },
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         modifier = Modifier.weight(1f)
@@ -198,7 +198,7 @@ fun CashDropDeclarationDialog(
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Notes (e.g., Drawer threshold limit reached)") },
+                    label = { Text("Ghi chú (VD: Ngăn kéo đầy tiền)") },
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                 )
 
@@ -221,7 +221,7 @@ fun CashDropDeclarationDialog(
                         .padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Remaining in Drawer:", fontWeight = FontWeight.Bold)
+                    Text("Còn lại trong ngăn kéo:", fontWeight = FontWeight.Bold)
                     Text(
                         "$${"%.2f".format(remainingDrawerCash.value)}",
                         fontWeight = FontWeight.Bold,
@@ -244,7 +244,7 @@ fun CashDropDeclarationDialog(
                         return@Button
                     }
                     if (witnessId.isBlank() || witnessPin.isBlank()) {
-                        errorMessage = "Witness/Supervisor ID and PIN are required"
+                        errorMessage = "Vui lòng nhập Mã NV Quản lý và Mã PIN"
                         return@Button
                     }
 
@@ -260,13 +260,13 @@ fun CashDropDeclarationDialog(
                 if (isSubmitting) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                 } else {
-                    Text("Confirm Safe Drop")
+                    Text("Xác nhận nộp két")
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("Hủy")
             }
         }
     )

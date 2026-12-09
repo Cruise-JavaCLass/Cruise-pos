@@ -24,6 +24,12 @@ fun CatalogMenuScreen(
     var selectedCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var itemForCustomizationId by rememberSaveable { mutableStateOf<String?>(null) }
 
+    LaunchedEffect(categories) {
+        if (selectedCategoryId == null && categories.isNotEmpty()) {
+            selectedCategoryId = categories.first().id
+        }
+    }
+
     val itemForCustomization = remember(itemForCustomizationId, menuItems) {
         itemForCustomizationId?.let { id ->
             menuItems.firstOrNull { it.id == id && it.isAvailable }

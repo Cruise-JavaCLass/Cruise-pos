@@ -146,6 +146,11 @@ fun SequentialGuestTenderDialog(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isCardTapped) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Text(
+                                text = "(Demo)",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFFD97706)
+                            )
                         }
 
                         Button(

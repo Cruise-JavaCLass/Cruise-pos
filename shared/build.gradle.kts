@@ -1,14 +1,14 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
-    androidTarget {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-        }
+    androidLibrary {
+        namespace = "com.cruise.pos.shared"
+        compileSdk = 37
+        minSdk = 26
     }
 
     listOf(
@@ -45,15 +45,3 @@ kotlin {
     }
 }
 
-android {
-    namespace = "com.cruise.pos.shared"
-    compileSdk = 37
-
-    defaultConfig {
-        minSdk = 26
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-}

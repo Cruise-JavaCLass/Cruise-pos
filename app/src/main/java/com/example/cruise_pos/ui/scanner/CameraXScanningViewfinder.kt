@@ -95,6 +95,12 @@ fun CameraXScanningViewfinder(
                 color = Color(0xFF94A3B8),
                 fontSize = 12.sp
             )
+            Text(
+                text = "RFID Card Simulation: (Demo)",
+                color = Color(0xFFF59E0B),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 

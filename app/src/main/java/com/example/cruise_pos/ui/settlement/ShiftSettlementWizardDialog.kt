@@ -194,9 +194,9 @@ fun ShiftSettlementWizardDialog(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    if (errorMessage != null) {
+                    errorMessage?.let { msg ->
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(errorMessage ?: "", color = Color(0xFFEF4444), fontSize = 12.sp)
+                        Text(msg, color = Color(0xFFEF4444), fontSize = 12.sp)
                     }
 
                     Spacer(modifier = Modifier.height(20.dp))
@@ -243,7 +243,7 @@ fun ShiftSettlementWizardDialog(
                                     fontSize = 14.sp
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text("Expected: $${"%.2f".format(z.expectedCashInDrawer)}  •  Counted: $${"%.2f".format(z.actualCountedCash)}", color = Color(0xFFE2E8F0), fontSize = 12.sp)
+                                Text("Expected: $${"%.2f".format(z.expectedCashInDrawer)}  •  Counted: $${"%.2f".format(z.countedCashAmount)}", color = Color(0xFFE2E8F0), fontSize = 12.sp)
                                 Text("Variance: $${"%.2f".format(z.cashDiscrepancy)}", color = if (z.isBalanced) Color(0xFF34D399) else Color(0xFFFCA5A5), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         }
